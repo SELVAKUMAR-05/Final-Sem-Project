@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1365" height="240" viewBox="0 0 1365 240" fill="none">
+  <defs>
+    <linearGradient id="waveFill" x1="120" x2="980" y1="225" y2="-32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0755B8" stop-opacity=".04"/>
+      <stop offset=".48" stop-color="#0868D9" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#10A9FF" stop-opacity=".46"/>
+    </linearGradient>
+    <linearGradient id="waveLine" x1="190" x2="970" y1="230" y2="-36" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1265D7" stop-opacity=".1"/>
+      <stop offset=".56" stop-color="#078BFF" stop-opacity=".84"/>
+      <stop offset="1" stop-color="#32C5FF"/>
+    </linearGradient>
+    <filter id="softGlow" x="-10%" y="-80%" width="120%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <path d="M0 197c189-70 354-39 534-83 169-41 296-126 490-137h341v263H0v-43Z" fill="url(#waveFill)"/>
+  <path d="M-30 226c204-84 376-52 564-98 186-46 318-132 535-147" stroke="#078BFF" stroke-opacity=".38" stroke-width="24" filter="url(#softGlow)"/>
+  <path d="M-30 226c204-84 376-52 564-98 186-46 318-132 535-147" stroke="url(#waveLine)" stroke-width="4"/>
+  <path d="M-20 240c219-68 378-38 565-83 203-49 352-132 570-146" stroke="#5DD4FF" stroke-opacity=".58" stroke-width="2"/>
+</svg>

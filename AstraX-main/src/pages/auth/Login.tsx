@@ -8,13 +8,15 @@ import {
   Eye,
   EyeOff,
   AlertCircle,
-  FileCheck2,
-  Database,
-  Fingerprint,
   Scale,
-  Sparkles,
-  CheckCircle2,
-  ArrowRight
+  ArrowRight,
+  ShieldCheck,
+  Link2,
+  BriefcaseBusiness,
+  FlaskConical,
+  Landmark,
+  Sun,
+  Moon
 } from 'lucide-react';
 
 export const Login: React.FC = () => {
@@ -26,6 +28,7 @@ export const Login: React.FC = () => {
   const [password, setPassword] = useState<string>('admin123');
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [rememberMe, setRememberMe] = useState<boolean>(true);
+  const [isDarkTheme, setIsDarkTheme] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(unauthorizedAlert || null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
@@ -74,7 +77,7 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="login-page" style={{
+    <div className={`login-page${isDarkTheme ? ' login-page-dark' : ''}`} style={{
       minHeight: '100vh',
       display: 'flex',
       background: '#f8fafc',
@@ -92,6 +95,9 @@ export const Login: React.FC = () => {
         position: 'relative',
         overflow: 'hidden'
       }} className="login-branding-panel">
+        <div className="login-legal-art" aria-hidden="true">
+          <img src="/justice-art.png" alt="" />
+        </div>
         
         {/* Decorative Grid Lines Overlay */}
         <div style={{
@@ -107,10 +113,10 @@ export const Login: React.FC = () => {
         }} />
 
         {/* Top Header Logo */}
-        <div style={{ position: 'relative', zIndex: 2 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '8px' }}>
+        <div style={{ position: 'relative', zIndex: 2 }} className="login-brand-header">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '8px' }} className="login-brand">
             <img
-              src="/astrax-logo.png"
+              src="/login-logo.png"
               alt="AstraX Evidence Wallet"
               style={{ width: '56px', height: '56px', objectFit: 'cover', borderRadius: '12px', boxShadow: '0 8px 20px -4px rgba(59, 130, 246, 0.4)' }}
             />
@@ -126,8 +132,8 @@ export const Login: React.FC = () => {
         </div>
 
         {/* Center Hero Mission Content */}
-        <div style={{ position: 'relative', zIndex: 2, maxWidth: '580px', margin: '48px 0' }}>
-          <div style={{
+        <div style={{ position: 'relative', zIndex: 2, maxWidth: '580px', margin: '48px 0' }} className="login-hero-copy">
+          <div className="login-compliance-badge" style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
@@ -140,8 +146,8 @@ export const Login: React.FC = () => {
             color: '#bfdbfe',
             marginBottom: '20px'
           }}>
-            <Fingerprint size={15} color="#60a5fa" />
-            <span>FIPS 180-4 &bull; SECTION 65B(4) COMPLIANT</span>
+            <ShieldCheck size={15} color="#60a5fa" />
+            <span>FIPS 180-4 &bull; SECTION 65B(A) COMPLIANT</span>
           </div>
 
           <h1 style={{
@@ -153,7 +159,7 @@ export const Login: React.FC = () => {
             marginBottom: '16px'
           }}>
             SECURE DIGITAL EVIDENCE<br />
-            <span style={{ color: '#60a5fa' }}>&amp; LEGAL DOCUMENT MANAGEMENT</span>
+            <span style={{ color: '#60a5fa' }}>&amp; LEGAL DOCUMENT<br />MANAGEMENT</span>
           </h1>
 
           <p style={{
@@ -177,8 +183,8 @@ export const Login: React.FC = () => {
           </p>
 
           {/* Key Architectural Highlights */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }}>
-            <div style={{
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }} className="login-feature-grid">
+            <div className="login-feature-card" style={{
               background: 'rgba(255, 255, 255, 0.05)',
               border: '1px solid rgba(255, 255, 255, 0.1)',
               borderRadius: '10px',
@@ -194,7 +200,7 @@ export const Login: React.FC = () => {
               </div>
             </div>
 
-            <div style={{
+            <div className="login-feature-card" style={{
               background: 'rgba(255, 255, 255, 0.05)',
               border: '1px solid rgba(255, 255, 255, 0.1)',
               borderRadius: '10px',
@@ -203,14 +209,14 @@ export const Login: React.FC = () => {
               gap: '12px',
               alignItems: 'flex-start'
             }}>
-              <FileCheck2 size={18} color="#34d399" style={{ marginTop: '2px', flexShrink: 0 }} />
+              <Link2 size={18} color="#34d399" style={{ marginTop: '2px', flexShrink: 0 }} />
               <div>
                 <div style={{ fontSize: '13px', fontWeight: 700, color: '#ffffff' }}>Chained Audit Ledger</div>
                 <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>Cryptographically linked SHA-256 blocks</div>
               </div>
             </div>
 
-            <div style={{
+            <div className="login-feature-card" style={{
               background: 'rgba(255, 255, 255, 0.05)',
               border: '1px solid rgba(255, 255, 255, 0.1)',
               borderRadius: '10px',
@@ -219,14 +225,14 @@ export const Login: React.FC = () => {
               gap: '12px',
               alignItems: 'flex-start'
             }}>
-              <Database size={18} color="#fbbf24" style={{ marginTop: '2px', flexShrink: 0 }} />
+              <ShieldCheck size={18} color="#fbbf24" style={{ marginTop: '2px', flexShrink: 0 }} />
               <div>
                 <div style={{ fontSize: '13px', fontWeight: 700, color: '#ffffff' }}>Chain of Custody</div>
                 <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>Immutable forensic transfer tracking</div>
               </div>
             </div>
 
-            <div style={{
+            <div className="login-feature-card" style={{
               background: 'rgba(255, 255, 255, 0.05)',
               border: '1px solid rgba(255, 255, 255, 0.1)',
               borderRadius: '10px',
@@ -238,7 +244,7 @@ export const Login: React.FC = () => {
               <Scale size={18} color="#a78bfa" style={{ marginTop: '2px', flexShrink: 0 }} />
               <div>
                 <div style={{ fontSize: '13px', fontWeight: 700, color: '#ffffff' }}>Judicial Admissibility</div>
-                <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>Automated Section 65B(4) certification</div>
+                <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>Automated Section 65B(A) certification</div>
               </div>
             </div>
           </div>
@@ -256,8 +262,8 @@ export const Login: React.FC = () => {
           fontSize: '12px',
           color: '#64748b'
         }}>
-          <div>Secure Evidence &amp; Legal Document Management</div>
-          <div>Powered by AstraX</div>
+          <div className="login-security-note"><ShieldCheck size={18} /> Secure <span>•</span> Reliable <span>•</span> Compliant</div>
+          <div>Powered by <strong>AstraX</strong></div>
         </div>
       </div>
 
@@ -270,7 +276,17 @@ export const Login: React.FC = () => {
         alignItems: 'center',
         padding: '48px 40px',
         overflowY: 'auto'
-      }}>
+      }} className="login-form-panel">
+        <button
+          type="button"
+          className="login-theme-toggle"
+          onClick={() => setIsDarkTheme((dark) => !dark)}
+          aria-label={`Switch to ${isDarkTheme ? 'light' : 'dark'} theme`}
+          title={`Switch to ${isDarkTheme ? 'light' : 'dark'} theme`}
+        >
+          <span className={!isDarkTheme ? 'is-selected' : ''}><Sun size={16} /></span>
+          <span className={isDarkTheme ? 'is-selected' : ''}><Moon size={16} /></span>
+        </button>
         <div style={{
           maxWidth: '460px',
           width: '100%',
@@ -279,10 +295,14 @@ export const Login: React.FC = () => {
           border: '1px solid #e2e8f0',
           boxShadow: '0 10px 30px -5px rgba(0, 0, 0, 0.05)',
           padding: '36px'
-        }}>
+        }} className="login-card">
+          <div className="login-card-brand">
+            <img src="/login-logo.png" alt="" />
+            <div><strong>AstraX</strong><span>Evidence Wallet</span></div>
+          </div>
           {/* Header */}
-          <div style={{ marginBottom: '24px' }}>
-            <div style={{
+          <div style={{ marginBottom: '24px' }} className="login-card-heading">
+            <div className="login-access-badge" style={{
               display: 'inline-block',
               padding: '4px 10px',
               background: '#eff6ff',
@@ -328,7 +348,7 @@ export const Login: React.FC = () => {
           <form onSubmit={handleSubmit}>
             {/* Username / Email */}
             <div style={{ marginBottom: '18px' }}>
-              <label style={{
+              <label htmlFor="login-username" style={{
                 display: 'block',
                 fontSize: '13px',
                 fontWeight: 700,
@@ -339,6 +359,7 @@ export const Login: React.FC = () => {
               </label>
               <div style={{ position: 'relative' }}>
                 <input
+                  id="login-username"
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
@@ -369,7 +390,7 @@ export const Login: React.FC = () => {
             {/* Password */}
             <div style={{ marginBottom: '18px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                <label style={{
+                <label htmlFor="login-password" style={{
                   fontSize: '13px',
                   fontWeight: 700,
                   color: '#1e293b'
@@ -385,6 +406,7 @@ export const Login: React.FC = () => {
               </div>
               <div style={{ position: 'relative' }}>
                 <input
+                  id="login-password"
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -495,7 +517,7 @@ export const Login: React.FC = () => {
           </form>
 
           {/* Sign Up Link */}
-          <div style={{
+          <div className="login-signup-link" style={{
             marginTop: '24px',
             paddingTop: '20px',
             borderTop: '1px solid #f1f5f9',
@@ -513,7 +535,7 @@ export const Login: React.FC = () => {
           </div>
 
           {/* Quick Demo Accounts Selection (For Hackathon & Verification) */}
-          <div style={{
+          <div className="login-demo-panel" style={{
             marginTop: '24px',
             background: '#f8fafc',
             border: '1px solid #e2e8f0',
@@ -534,10 +556,18 @@ export const Login: React.FC = () => {
               </span>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }} className="login-demo-grid">
               {(Object.keys(DEMO_CREDENTIALS) as UserRole[]).map((r) => {
                 const cred = DEMO_CREDENTIALS[r];
                 const isCurrent = username === cred.username;
+                const DemoIcon = {
+                  ADMIN: User,
+                  POLICE_OFFICER: ShieldCheck,
+                  INVESTIGATION_OFFICER: BriefcaseBusiness,
+                  FORENSIC_OFFICER: FlaskConical,
+                  LAWYER: Scale,
+                  COURT_OFFICER: Landmark
+                }[r];
                 return (
                   <button
                     key={r}
@@ -554,11 +584,14 @@ export const Login: React.FC = () => {
                       transition: 'all 0.15s'
                     }}
                   >
-                    <div style={{ fontWeight: 700, color: isCurrent ? '#1d4ed8' : '#1e293b' }}>
-                      {r.replace('_', ' ')}
-                    </div>
-                    <div style={{ color: '#64748b', fontSize: '10px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {demoUserNames[r] || cred.title}
+                    <DemoIcon size={16} className="login-demo-icon" />
+                    <div className="login-demo-copy">
+                      <div style={{ fontWeight: 700, color: isCurrent ? '#1d4ed8' : '#1e293b' }}>
+                        {r.replace('_', ' ')}
+                      </div>
+                      <div style={{ color: '#64748b', fontSize: '10px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {demoUserNames[r] || cred.title}
+                      </div>
                     </div>
                   </button>
                 );
