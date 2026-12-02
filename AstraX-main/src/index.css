@@ -1096,6 +1096,229 @@ body {
   }
 }
 
+.login-reference-stage {
+  display: none;
+}
+
+@media (min-width: 1081px) and (min-height: 700px) {
+  .login-page-reference {
+    position: relative;
+    display: block !important;
+    width: 100vw;
+    height: 100dvh;
+    min-height: 0 !important;
+    overflow: hidden;
+    padding: 0 !important;
+  }
+
+  .login-page-reference > .login-reference-stage {
+    position: absolute;
+    z-index: 20;
+    inset: 0;
+    display: block;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .login-reference-background {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+
+  .login-reference-controls {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+
+  .login-reference-field {
+    position: absolute;
+    left: 65.86%;
+    display: flex;
+    width: 28.43%;
+    height: 5.34%;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px;
+    border: 1px solid #c5d8f6;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 1px 3px rgba(20, 66, 125, 0.04);
+    color: #4a70ad;
+  }
+
+  .login-reference-username {
+    top: 38.15%;
+  }
+
+  .login-reference-password {
+    top: 48.18%;
+  }
+
+  .login-reference-field > svg {
+    flex: 0 0 auto;
+  }
+
+  .login-reference-field > input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0 6px;
+    border: 0 !important;
+    outline: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #1e3a69 !important;
+    font: 13px "Public Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .login-reference-field:focus-within {
+    border-color: #4285f4;
+    box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.14);
+  }
+
+  .login-reference-eye {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #5478ad;
+    cursor: pointer;
+  }
+
+  .login-reference-remember {
+    position: absolute;
+    top: 55.34%;
+    left: 65.86%;
+    width: 1.4%;
+    height: 2.48%;
+    margin: 0;
+    appearance: none;
+    border: 1px solid #aac2e8;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .login-reference-remember:checked {
+    border-color: #1762f2;
+    background: #1762f2;
+  }
+
+  .login-reference-remember:checked::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 5px;
+    width: 5px;
+    height: 9px;
+    transform: rotate(45deg);
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+  }
+
+  .login-reference-submit,
+  .login-reference-register,
+  .login-reference-demo,
+  .login-reference-theme {
+    position: absolute;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .login-reference-submit {
+    top: 59.9%;
+    left: 65.86%;
+    width: 28.43%;
+    height: 4.95%;
+  }
+
+  .login-reference-register {
+    top: 67.45%;
+    left: 79.4%;
+    width: 11.2%;
+    height: 2.7%;
+  }
+
+  .login-reference-demo {
+    width: 13.11%;
+    height: 4.95%;
+  }
+
+  .login-reference-demo-1 { left: 65.86%; top: 75%; }
+  .login-reference-demo-2 { left: 79.49%; top: 75%; width: 14.87%; }
+  .login-reference-demo-3 { left: 65.86%; top: 80.73%; }
+  .login-reference-demo-4 { left: 79.49%; top: 80.73%; width: 14.87%; }
+  .login-reference-demo-5 { left: 65.86%; top: 86.46%; }
+  .login-reference-demo-6 { left: 79.49%; top: 86.46%; width: 14.87%; }
+
+  .login-reference-theme {
+    top: 2.34%;
+    right: 2.78%;
+    width: 6.01%;
+    height: 4.82%;
+  }
+
+  .login-reference-submit:focus-visible,
+  .login-reference-register:focus-visible,
+  .login-reference-demo:focus-visible,
+  .login-reference-theme:focus-visible,
+  .login-reference-eye:focus-visible {
+    outline: 2px solid #67baff;
+    outline-offset: 2px;
+  }
+
+  .login-reference-page-dark .login-reference-background {
+    filter: brightness(0.72);
+  }
+
+  .login-reference-error {
+    position: absolute;
+    z-index: 3;
+    top: 32.5%;
+    left: 65.86%;
+    width: 28.43%;
+    padding: 10px 12px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fff1f2;
+    color: #991b1b;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .login-reference-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .login-page-reference > .login-branding-panel,
+  .login-page-reference > .login-form-panel {
+    display: none !important;
+  }
+}
+
 /* Application Layout */
 .app-container {
   display: flex;

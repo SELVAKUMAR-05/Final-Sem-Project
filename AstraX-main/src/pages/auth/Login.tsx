@@ -77,12 +77,79 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className={`login-page${isDarkTheme ? ' login-page-dark' : ''}`} style={{
+    <div className={`login-page login-page-reference${isDarkTheme ? ' login-page-dark login-reference-page-dark' : ''}`} style={{
       minHeight: '100vh',
       display: 'flex',
       background: '#f8fafc',
       fontFamily: "'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif"
     }}>
+      <div className="login-reference-stage">
+        <img className="login-reference-background" src="/login-reference.png" alt="" aria-hidden="true" />
+        <h1 className="login-reference-sr-only">AstraX Secure Digital Evidence and Legal Document Management</h1>
+        <form className="login-reference-controls" onSubmit={handleSubmit}>
+          <div className="login-reference-field login-reference-username">
+            <User size={17} aria-hidden="true" />
+            <input
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              aria-label="Official Email or Username"
+              autoComplete="username"
+              required
+            />
+          </div>
+          <div className="login-reference-field login-reference-password">
+            <Lock size={17} aria-hidden="true" />
+            <input
+              type={showPassword ? 'text' : 'password'}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              aria-label="Password"
+              autoComplete="current-password"
+              required
+            />
+            <button
+              type="button"
+              className="login-reference-eye"
+              onClick={() => setShowPassword((shown) => !shown)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
+          <input
+            className="login-reference-remember"
+            type="checkbox"
+            checked={rememberMe}
+            onChange={(e) => setRememberMe(e.target.checked)}
+            aria-label="Remember this terminal session"
+          />
+          <button
+            className="login-reference-submit"
+            type="submit"
+            disabled={isSubmitting}
+            aria-label={isSubmitting ? 'Authenticating' : 'Sign in to workspace'}
+          />
+          <Link className="login-reference-register" to="/register" aria-label="Request access or sign up" />
+          {(Object.keys(DEMO_CREDENTIALS) as UserRole[]).map((role, index) => (
+            <button
+              key={role}
+              className={`login-reference-demo login-reference-demo-${index + 1}`}
+              type="button"
+              onClick={() => handleSelectDemoUser(role)}
+              aria-label={`Prefill ${role.replace(/_/g, ' ')} account`}
+            />
+          ))}
+        </form>
+        <button
+          className="login-reference-theme"
+          type="button"
+          onClick={() => setIsDarkTheme((dark) => !dark)}
+          aria-label={`Switch to ${isDarkTheme ? 'light' : 'dark'} theme`}
+        />
+        {errorMessage && <div className="login-reference-error" role="alert">{errorMessage}</div>}
+      </div>
+
       {/* LEFT SIDE: AstraX branding */}
       <div style={{
         flex: '1 1 52%',
