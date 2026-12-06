@@ -57,6 +57,7 @@ export interface User {
   department: string;
   badgeNumber?: string;
   active: boolean;
+  accessStatus?: 'PENDING' | 'APPROVED';
   createdAt: string;
 }
 

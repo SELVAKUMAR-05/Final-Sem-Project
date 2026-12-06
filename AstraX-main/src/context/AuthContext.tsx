@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User, UserRole } from '../types.ts';
-import { api, DemoUserNames, getStoredToken, setStoredToken } from '../services/api.ts';
+import { api, DemoUserNames, getStoredToken, setStoredToken, TOKEN_KEY } from '../services/api.ts';
 
 export interface AuthContextType {
   currentUser: User | null;
@@ -121,6 +121,46 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setIsLoading(false);
     }
     verifyExistingSession();
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    const synchronizeSession = (event: StorageEvent) => {
+      if (event.key !== TOKEN_KEY) return;
+
+      const updatedToken = event.newValue;
+      setToken(updatedToken);
+      if (!updatedToken) {
+        setCurrentUser(null);
+        setUnauthorizedAlert('Your session ended in another tab. Please sign in again.');
+        return;
+      }
+
+      setIsLoading(true);
+      api.getCurrentUser()
+        .then((user) => {
+          if (!active || getStoredToken() !== updatedToken) return;
+          setCurrentUser(user);
+          setUnauthorizedAlert(null);
+        })
+        .catch(() => {
+          if (!active || getStoredToken() !== updatedToken) return;
+          setStoredToken(null);
+          setToken(null);
+          setCurrentUser(null);
+          setUnauthorizedAlert('Your session expired. Please sign in again.');
+        })
+        .finally(() => {
+          if (active && getStoredToken() === updatedToken) setIsLoading(false);
+        });
+    };
+
+    window.addEventListener('storage', synchronizeSession);
+    return () => {
+      active = false;
+      window.removeEventListener('storage', synchronizeSession);
+    };
   }, []);
 
   useEffect(() => {

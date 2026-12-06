@@ -17,7 +17,7 @@ import {
   AuditVerificationResult
 } from '../types.ts';
 
-const TOKEN_KEY = 'ncrb_dms_jwt_token';
+export const TOKEN_KEY = 'ncrb_dms_jwt_token';
 
 export type DemoUserNames = Partial<Record<UserRole, string>>;
 

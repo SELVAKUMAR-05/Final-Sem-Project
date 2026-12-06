@@ -96,7 +96,7 @@ export const Register: React.FC = () => {
         password,
       });
 
-      setSuccessMessage(res.message || 'Registration submitted successfully! You can now log in.');
+      setSuccessMessage(res.message || 'Registration submitted successfully. Your account is pending administrator approval.');
       setTimeout(() => {
         navigate('/login');
       }, 2000);
@@ -278,7 +278,7 @@ export const Register: React.FC = () => {
               <CheckCircle2 size={18} color="#059669" style={{ marginTop: '2px', flexShrink: 0 }} />
               <div>
                 <strong>{successMessage}</strong>
-                <div style={{ fontSize: '12px', marginTop: '4px' }}>Redirecting to sign in portal...</div>
+                <div style={{ fontSize: '12px', marginTop: '4px' }}>You can sign in after an administrator approves your access.</div>
               </div>
             </div>
           )}

@@ -233,7 +233,10 @@ app.post('/api/auth/login', (req: Request, res: Response) => {
   }
 
   if (!user.active) {
-    return res.status(403).json({ status: 403, message: 'Account is disabled. Contact system administrator.' });
+    const message = user.accessStatus === 'PENDING'
+      ? 'Account pending administrator approval. Contact the system administrator.'
+      : 'Account is disabled. Contact system administrator.';
+    return res.status(403).json({ status: 403, message });
   }
 
   const storedHash = getUserPasswordHash(user.id);
@@ -435,7 +438,8 @@ app.post('/api/auth/register', (req: Request, res: Response) => {
     fullName: fullName.trim(),
     department: department.trim(),
     badgeNumber: `NCRB-${Math.floor(1000 + Math.random() * 9000)}`,
-    active: true,
+    active: false,
+    accessStatus: 'PENDING' as const,
     createdAt: new Date().toISOString(),
   };
 
@@ -455,7 +459,7 @@ app.post('/api/auth/register', (req: Request, res: Response) => {
 
   return res.status(201).json({
     status: 201,
-    message: 'Registration submitted successfully. You can now sign in to your workspace.',
+    message: 'Registration submitted successfully. Your account is pending administrator approval.',
     user: newUser,
   });
 });
@@ -604,14 +608,20 @@ app.put('/api/users/:id', authenticateJwt, (req: AuthenticatedRequest, res: Resp
   }
 
   if (req.body.active !== undefined) {
+    const isPendingApproval = user.accessStatus === 'PENDING';
     user.active = Boolean(req.body.active);
+    if (user.active) {
+      user.accessStatus = 'APPROVED';
+    }
     addAuditLog({
       userId: req.user.userId,
       username: req.user.username,
       role: req.user.role,
       action: user.active ? 'PERMISSION_CHANGED' : 'USER_DISABLED',
       ipAddress: req.ip || '127.0.0.1',
-      description: `${user.active ? 'Enabled' : 'Disabled'} account for user ${user.username}`,
+      description: user.active && isPendingApproval
+        ? `Approved account access for user ${user.username}`
+        : `${user.active ? 'Enabled' : 'Disabled'} account for user ${user.username}`,
       status: 'SUCCESS',
     });
   }

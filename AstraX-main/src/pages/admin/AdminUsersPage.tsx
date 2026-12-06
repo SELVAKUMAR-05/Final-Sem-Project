@@ -201,7 +201,7 @@ export const AdminUsersPage: React.FC = () => {
   });
 
   return (
-    <div>
+    <div style={{ paddingBottom: '96px' }}>
       <Breadcrumbs items={[{ label: 'Administration' }, { label: 'Officer Clearance & Accounts' }]} />
 
       <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: '24px' }}>
@@ -348,11 +348,11 @@ export const AdminUsersPage: React.FC = () => {
                           borderRadius: '4px',
                           fontSize: '11px',
                           fontWeight: 700,
-                          background: officer.active ? '#ecfdf5' : '#fee2e2',
-                          color: officer.active ? '#065f46' : '#991b1b'
+                          background: officer.active ? '#ecfdf5' : officer.accessStatus === 'PENDING' ? '#fffbeb' : '#fee2e2',
+                          color: officer.active ? '#065f46' : officer.accessStatus === 'PENDING' ? '#92400e' : '#991b1b'
                         }}
                       >
-                        {officer.active ? 'ACTIVE' : 'SUSPENDED'}
+                        {officer.active ? 'ACTIVE' : officer.accessStatus === 'PENDING' ? 'PENDING APPROVAL' : 'SUSPENDED'}
                       </span>
                     </td>
                     <td style={{ padding: '14px 18px', textAlign: 'right', whiteSpace: 'nowrap' }}>
@@ -362,7 +362,7 @@ export const AdminUsersPage: React.FC = () => {
                         style={{ fontSize: '11px', padding: '4px 10px' }}
                         disabled={isCurrentUser}
                       >
-                        {officer.active ? 'Suspend Access' : 'Reactivate'}
+                        {officer.active ? 'Suspend Access' : officer.accessStatus === 'PENDING' ? 'Approve Access' : 'Reactivate'}
                       </button>
                       <button
                         onClick={() => void handleDeleteOfficer(officer)}
