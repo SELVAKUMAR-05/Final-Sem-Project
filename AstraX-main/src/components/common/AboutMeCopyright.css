@@ -207,7 +207,7 @@
 
 .about-me-projects {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -243,11 +243,17 @@
   white-space: nowrap;
 }
 
-.about-me-project-subtitle {
-  margin: 7px 0 5px !important;
-  color: #334155 !important;
-  font-size: 11px !important;
-  font-weight: 700;
+.about-me-project-category {
+  display: inline-flex;
+  margin: 8px 0 7px;
+  padding: 5px 8px;
+  border: 1px solid #dbeafe;
+  border-radius: 999px;
+  color: #1e40af;
+  background: #eff6ff;
+  font-size: 9px;
+  font-weight: 750;
+  line-height: 1.4;
 }
 
 .about-me-project p {
@@ -257,33 +263,234 @@
   line-height: 1.6;
 }
 
-.about-me-achievement {
+.about-me-project .about-me-project-focus {
+  margin-top: 7px;
+  color: #334155;
+  font-weight: 650;
+}
+
+.about-me-achievements {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.about-me-achievement-card {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 13px 15px;
-  border: 1px solid #fde68a;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
   border-radius: 12px;
-  color: #92400e;
+  background: #fff;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.about-me-achievement-card:hover {
+  transform: translateY(-2px);
+  border-color: #bfdbfe;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.about-me-achievement-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border: 1px solid #fde68a;
+  border-radius: 11px;
+  color: #b45309;
   background: #fffbeb;
 }
 
-.about-me-achievement > div {
+.about-me-achievement-copy {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  min-width: 0;
+  gap: 4px;
 }
 
-.about-me-achievement span {
-  color: #a16207;
+.about-me-achievement-copy h4 {
+  margin: 0;
+  color: #0b2545;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.about-me-achievement-event {
+  margin: 0;
+  color: #1d4ed8;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.about-me-achievement-description {
+  margin: 2px 0 0;
+  color: #64748b;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.about-me-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.about-me-section-heading h3 {
+  margin-bottom: 11px;
+}
+
+.about-me-section-heading > span {
+  margin-bottom: 11px;
+  color: #64748b;
   font-size: 10px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 
-.about-me-achievement strong {
+.about-me-experiences,
+.about-me-certifications {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.about-me-experience-card,
+.about-me-certification-card,
+.about-me-languages li,
+.about-me-strengths li {
+  min-width: 0;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.about-me-experience-card:hover,
+.about-me-certification-card:hover,
+.about-me-languages li:hover,
+.about-me-strengths li:hover {
+  transform: translateY(-2px);
+  border-color: #bfdbfe;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+.about-me-experience-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+}
+
+.about-me-experience-icon,
+.about-me-certification-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid #dbeafe;
+  border-radius: 11px;
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+.about-me-experience-card h4,
+.about-me-certification-card h4 {
+  margin: 0;
+  color: #0b2545;
   font-size: 12px;
+  font-weight: 800;
+}
+
+.about-me-experience-card p {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.about-me-certifications {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.about-me-certification-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+}
+
+.about-me-certification-icon {
+  color: #b45309;
+  border-color: #fde68a;
+  background: #fffbeb;
+}
+
+.about-me-certification-card h4 {
+  min-height: 3.2em;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+
+.about-me-certification-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.about-me-certification-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border: 1px solid #bbf7d0;
+  border-radius: 999px;
+  color: #166534;
+  background: #f0fdf4;
+  font-size: 9px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.about-me-certification-badge.about-me-certification-score {
+  border-color: #bfdbfe;
+  color: #1e40af;
+  background: #eff6ff;
+}
+
+.about-me-languages,
+.about-me-strengths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-me-languages li,
+.about-me-strengths li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  color: #1e3a5f;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.about-me-languages li svg,
+.about-me-strengths li svg {
+  flex: 0 0 auto;
+  color: #2563eb;
+}
+
+.about-me-strengths {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .about-me-contact {
@@ -372,6 +579,17 @@
   .about-me-projects {
     grid-template-columns: 1fr;
   }
+
+  .about-me-achievements {
+    grid-template-columns: 1fr;
+  }
+
+  .about-me-experiences,
+  .about-me-certifications,
+  .about-me-languages,
+  .about-me-strengths {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 760px) {
@@ -384,6 +602,17 @@
   }
 }
 
+@media (min-width: 601px) and (max-width: 760px) {
+  .about-me-projects,
+  .about-me-achievements,
+  .about-me-experiences,
+  .about-me-certifications,
+  .about-me-languages,
+  .about-me-strengths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .about-me-backdrop,
   .about-me-dialog {
@@ -392,7 +621,20 @@
 
   .about-me-copyright,
   .about-me-close,
-  .about-me-socials a {
+  .about-me-socials a,
+  .about-me-achievement-card,
+  .about-me-experience-card,
+  .about-me-certification-card,
+  .about-me-languages li,
+  .about-me-strengths li {
     transition: none;
+  }
+
+  .about-me-achievement-card:hover,
+  .about-me-experience-card:hover,
+  .about-me-certification-card:hover,
+  .about-me-languages li:hover,
+  .about-me-strengths li:hover {
+    transform: none;
   }
 }

@@ -1,5 +1,26 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Github, Linkedin, Mail, X, ExternalLink, GraduationCap, MapPin, BriefcaseBusiness, Trophy, Medal, Award } from 'lucide-react';
+import {
+  Github,
+  Linkedin,
+  Mail,
+  X,
+  ExternalLink,
+  GraduationCap,
+  MapPin,
+  BriefcaseBusiness,
+  Trophy,
+  Medal,
+  Award,
+  Cloud,
+  Code,
+  BadgeCheck,
+  FileCheck2,
+  Languages,
+  Shuffle,
+  RefreshCw,
+  BookOpen,
+  Clock3,
+} from 'lucide-react';
 import './AboutMeCopyright.css';
 
 const interests = [
@@ -32,6 +53,40 @@ const achievements = [
     event: 'SSN Invente',
     description: 'Received prizes for participation and performance in the SSN Invente innovation and technical competition.',
   },
+];
+
+const experiences = [
+  { domain: 'Cloud Computing', organization: 'CodeTech IT Solutions', icon: Cloud },
+  { domain: 'Java Programming', organization: 'CodeTech IT Solutions', icon: Code },
+];
+
+const certifications = [
+  {
+    name: 'Climate Risk, Adaptation and Sustainable Development',
+    score: '88+',
+    recognitions: ['Elite'],
+    icon: Award,
+  },
+  {
+    name: 'Introduction to Internet of Things',
+    score: '85%',
+    recognitions: ['Silver + Elite', 'Top 5%'],
+    icon: BadgeCheck,
+  },
+  {
+    name: 'Software Testing',
+    recognitions: ['Elite'],
+    icon: FileCheck2,
+  },
+];
+
+const languages = ['English', 'Tamil'];
+
+const strengths = [
+  { name: 'Flexibility', icon: Shuffle },
+  { name: 'Adaptability', icon: RefreshCw },
+  { name: 'Quick Learner', icon: BookOpen },
+  { name: 'Time Management', icon: Clock3 },
 ];
 
 export const AboutMeCopyright: React.FC = () => {
@@ -187,6 +242,66 @@ export const AboutMeCopyright: React.FC = () => {
                     </article>
                   ))}
                 </div>
+              </section>
+
+              <section className="about-me-section" aria-labelledby="about-me-experience">
+                <h3 id="about-me-experience"><BriefcaseBusiness size={17} /> Experience</h3>
+                <div className="about-me-experiences">
+                  {experiences.map(({ domain, organization, icon: Icon }) => (
+                    <article className="about-me-experience-card" key={domain}>
+                      <div className="about-me-experience-icon"><Icon size={19} /></div>
+                      <div>
+                        <h4>{domain}</h4>
+                        <p>{organization}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
+
+              <section className="about-me-section" aria-labelledby="about-me-certifications">
+                <div className="about-me-section-heading">
+                  <h3 id="about-me-certifications"><Award size={17} /> Certifications</h3>
+                  <span>NPTEL (SWAYAM)</span>
+                </div>
+                <div className="about-me-certifications">
+                  {certifications.map(({ name, score, recognitions, icon: Icon }) => (
+                    <article className="about-me-certification-card" key={name}>
+                      <div className="about-me-certification-icon"><Icon size={18} /></div>
+                      <h4>{name}</h4>
+                      <div className="about-me-certification-badges">
+                        {score && <span className="about-me-certification-badge about-me-certification-score">Score: {score}</span>}
+                        {recognitions.map((recognition) => (
+                          <span className="about-me-certification-badge" key={recognition}>{recognition}</span>
+                        ))}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
+
+              <section className="about-me-section" aria-labelledby="about-me-languages">
+                <h3 id="about-me-languages"><Languages size={17} /> Languages</h3>
+                <ul className="about-me-languages">
+                  {languages.map((language) => (
+                    <li key={language}>
+                      <Languages size={18} aria-hidden="true" />
+                      <span>{language}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="about-me-section" aria-labelledby="about-me-strengths">
+                <h3 id="about-me-strengths">Strengths</h3>
+                <ul className="about-me-strengths">
+                  {strengths.map(({ name, icon: Icon }) => (
+                    <li key={name}>
+                      <Icon size={17} aria-hidden="true" />
+                      <span>{name}</span>
+                    </li>
+                  ))}
+                </ul>
               </section>
 
               <section className="about-me-section about-me-contact" aria-labelledby="about-me-connect">
