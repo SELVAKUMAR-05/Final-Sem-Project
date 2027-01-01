@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Github, Linkedin, Mail, X, ExternalLink, GraduationCap, MapPin, BriefcaseBusiness, Award } from 'lucide-react';
+import { Github, Linkedin, Mail, X, ExternalLink, GraduationCap, MapPin, BriefcaseBusiness, Trophy, Medal, Award } from 'lucide-react';
 import './AboutMeCopyright.css';
 
 const interests = [
@@ -9,6 +9,29 @@ const interests = [
   'Artificial Intelligence',
   'Cloud Computing',
   'Software Engineering',
+];
+
+const achievements = [
+  {
+    icon: Trophy,
+    recognition: 'Top 10 Finalist',
+    event: 'RMKInnovate-2026',
+    year: '2026',
+    description: 'Recognized as one of the Top 10 finalists in the college-level innovation and hackathon competition.',
+  },
+  {
+    icon: Medal,
+    recognition: 'Semi-Finalist',
+    event: 'Grand Challenge Contest',
+    year: '2024',
+    description: 'Successfully reached the semi-finalist stage in the Grand Challenge Contest 2024.',
+  },
+  {
+    icon: Award,
+    recognition: 'Prize Winner',
+    event: 'SSN Invente',
+    description: 'Received prizes for participation and performance in the SSN Invente innovation and technical competition.',
+  },
 ];
 
 export const AboutMeCopyright: React.FC = () => {
@@ -130,20 +153,40 @@ export const AboutMeCopyright: React.FC = () => {
                         Open application <ExternalLink size={13} />
                       </a>
                     </div>
-                    <p className="about-me-project-subtitle">Secure Digital Document Management System</p>
+                    <span className="about-me-project-category">Secure Digital Document Management System</span>
                     <p>Developed a secure platform for document storage and management, with a focus on access control and integrity.</p>
                   </article>
                   <article className="about-me-project">
-                    <div className="about-me-project-heading"><h4>OrderFlow Sentinel</h4></div>
-                    <p className="about-me-project-subtitle">Self-Healing AI for Order and API Failure Resolution</p>
-                    <p>Focused on identifying failures and providing automated resolution recommendations.</p>
+                    <div className="about-me-project-heading"><h4>Smart Helmet</h4></div>
+                    <span className="about-me-project-category">IoT / Embedded Systems</span>
+                    <p>An intelligent safety helmet designed to improve rider safety using smart technologies.</p>
+                    <p className="about-me-project-focus">Focus: rider safety, accident detection, and emergency alerts.</p>
+                  </article>
+                  <article className="about-me-project">
+                    <div className="about-me-project-heading"><h4>Exam Prep Assist</h4></div>
+                    <span className="about-me-project-category">AI-Powered Application</span>
+                    <p>An intelligent exam preparation platform designed to help students prepare effectively through AI-powered assistance and learning support.</p>
+                    <p className="about-me-project-focus">Focus: personalized learning, exam preparation, and improving study efficiency.</p>
                   </article>
                 </div>
               </section>
 
-              <section className="about-me-achievement" aria-label="Achievement">
-                <Award size={19} />
-                <div><span>Achievement</span><strong>JATAYU Season 6 – Shortlisted Participant</strong></div>
+              <section className="about-me-section" aria-labelledby="about-me-achievements">
+                <h3 id="about-me-achievements">Achievements &amp; Recognition</h3>
+                <div className="about-me-achievements">
+                  {achievements.map(({ icon: Icon, recognition, event, year, description }) => (
+                    <article className="about-me-achievement-card" key={`${event}-${recognition}`}>
+                      <div className="about-me-achievement-icon"><Icon size={20} /></div>
+                      <div className="about-me-achievement-copy">
+                        <h4>{recognition}</h4>
+                        <p className="about-me-achievement-event">
+                          {event}{year && <span> · {year}</span>}
+                        </p>
+                        <p className="about-me-achievement-description">{description}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
               </section>
 
               <section className="about-me-section about-me-contact" aria-labelledby="about-me-connect">
