@@ -167,7 +167,21 @@ body {
   }
 
   .app-status-footer {
+    display: flex !important;
+    height: auto !important;
+    min-height: 32px;
+    justify-content: center !important;
+    padding: 7px 12px !important;
+  }
+
+  .app-status-footer > div:not(.app-copyright-footer-slot) {
     display: none !important;
+  }
+
+  .app-copyright-footer-slot {
+    display: flex;
+    justify-content: center;
+    width: 100%;
   }
 
   main div[style*="grid-template-columns"] {

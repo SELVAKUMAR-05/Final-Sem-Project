@@ -1,0 +1,169 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Github, Linkedin, Mail, X, ExternalLink, GraduationCap, MapPin, BriefcaseBusiness, Award } from 'lucide-react';
+import './AboutMeCopyright.css';
+
+const interests = [
+  'Java',
+  'Python',
+  'Full Stack Development',
+  'Artificial Intelligence',
+  'Cloud Computing',
+  'Software Engineering',
+];
+
+export const AboutMeCopyright: React.FC = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    closeRef.current?.focus();
+    return () => triggerRef.current?.focus();
+  }, [isOpen]);
+
+  const handleDialogKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === 'Escape') {
+      event.stopPropagation();
+      setIsOpen(false);
+      return;
+    }
+
+    if (event.key !== 'Tab' || !dialogRef.current) return;
+    const focusableElements = dialogRef.current.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled])'
+    );
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    if (event.shiftKey && document.activeElement === firstElement) {
+      event.preventDefault();
+      lastElement?.focus();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+      event.preventDefault();
+      firstElement?.focus();
+    }
+  };
+
+  return (
+    <>
+      <button
+        ref={triggerRef}
+        type="button"
+        className="about-me-copyright"
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen(true)}
+      >
+        &copy; {new Date().getFullYear()} SELVA KUMAR S
+      </button>
+
+      {isOpen && (
+        <div
+          className="about-me-backdrop"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setIsOpen(false);
+          }}
+        >
+          <div
+            ref={dialogRef}
+            className="about-me-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="about-me-name"
+            aria-describedby="about-me-intro"
+            onKeyDown={handleDialogKeyDown}
+          >
+            <header className="about-me-header">
+              <div className="about-me-identity">
+                <div className="about-me-avatar" aria-hidden="true">SK</div>
+                <div>
+                  <p className="about-me-eyebrow">ABOUT ME</p>
+                  <h2 id="about-me-name">SELVA KUMAR S</h2>
+                  <p className="about-me-title">Aspiring Software Engineer</p>
+                </div>
+              </div>
+              <button
+                ref={closeRef}
+                type="button"
+                className="about-me-close"
+                aria-label="Close About Me"
+                onClick={() => setIsOpen(false)}
+              >
+                <X size={20} />
+              </button>
+            </header>
+
+            <div className="about-me-content">
+              <p id="about-me-intro" className="about-me-intro">
+                I am an aspiring software engineer passionate about building innovative applications,
+                solving real-world problems, and exploring emerging technologies.
+              </p>
+
+              <section className="about-me-section" aria-labelledby="about-me-education">
+                <h3 id="about-me-education"><GraduationCap size={17} /> Education</h3>
+                <div className="about-me-education">
+                  <div>
+                    <strong>B.Tech – Information Technology</strong>
+                    <span>RMK Engineering College</span>
+                  </div>
+                  <span className="about-me-location"><MapPin size={14} /> Tamil Nadu, India</span>
+                </div>
+              </section>
+
+              <section className="about-me-section" aria-labelledby="about-me-interests">
+                <h3 id="about-me-interests"><BriefcaseBusiness size={17} /> Technical Interests</h3>
+                <ul className="about-me-interests">
+                  {interests.map((interest) => <li key={interest}>{interest}</li>)}
+                </ul>
+              </section>
+
+              <section className="about-me-section" aria-labelledby="about-me-projects">
+                <h3 id="about-me-projects">Featured Projects</h3>
+                <div className="about-me-projects">
+                  <article className="about-me-project">
+                    <div className="about-me-project-heading">
+                      <h4>AstraX</h4>
+                      <a href="https://astrax.ai.studio/login" target="_blank" rel="noreferrer" aria-label="Open AstraX application">
+                        Open application <ExternalLink size={13} />
+                      </a>
+                    </div>
+                    <p className="about-me-project-subtitle">Secure Digital Document Management System</p>
+                    <p>Developed a secure platform for document storage and management, with a focus on access control and integrity.</p>
+                  </article>
+                  <article className="about-me-project">
+                    <div className="about-me-project-heading"><h4>OrderFlow Sentinel</h4></div>
+                    <p className="about-me-project-subtitle">Self-Healing AI for Order and API Failure Resolution</p>
+                    <p>Focused on identifying failures and providing automated resolution recommendations.</p>
+                  </article>
+                </div>
+              </section>
+
+              <section className="about-me-achievement" aria-label="Achievement">
+                <Award size={19} />
+                <div><span>Achievement</span><strong>JATAYU Season 6 – Shortlisted Participant</strong></div>
+              </section>
+
+              <section className="about-me-section about-me-contact" aria-labelledby="about-me-connect">
+                <h3 id="about-me-connect">Connect with me</h3>
+                <div className="about-me-socials">
+                  <a href="https://github.com/SELVAKUMAR-05" target="_blank" rel="noreferrer">
+                    <Github size={17} /> GitHub <ExternalLink size={12} />
+                  </a>
+                  <a href="https://www.linkedin.com/in/selva-kumar-s06/" target="_blank" rel="noreferrer">
+                    <Linkedin size={17} /> LinkedIn <ExternalLink size={12} />
+                  </a>
+                  <a href="mailto:selvakumar.2013.2023@gmail.com">
+                    <Mail size={17} /> Email
+                  </a>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};

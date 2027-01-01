@@ -4,6 +4,7 @@ import { useAuth, DEMO_CREDENTIALS } from '../../context/AuthContext.tsx';
 import { UserRole, Notification, Case, LegalDocument, Evidence } from '../../types.ts';
 import { api } from '../../services/api.ts';
 import { AIAssistant } from '../AIAssistant.tsx';
+import { AboutMeCopyright } from '../common/AboutMeCopyright.tsx';
 import {
   LayoutDashboard,
   FolderLock,
@@ -1182,6 +1183,9 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children, onOpenUploadModa
         </div>
         <div>
           <span>OPERATIONAL CLEARANCE: <strong>{currentUser?.role || 'PUBLIC'}</strong></span>
+        </div>
+        <div className="app-copyright-footer-slot">
+          <AboutMeCopyright />
         </div>
       </footer>
 

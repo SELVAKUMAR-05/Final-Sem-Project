@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth, DEMO_CREDENTIALS } from '../../context/AuthContext.tsx';
 import { UserRole } from '../../types.ts';
+import { AboutMeCopyright } from '../../components/common/AboutMeCopyright.tsx';
 import {
   Lock,
   User,
@@ -244,7 +245,10 @@ export const Login: React.FC = () => {
           color: '#64748b'
         }}>
           <div className="login-security-note"><ShieldCheck size={18} /> Secure <span>•</span> Reliable <span>•</span> Compliant</div>
-          <span className="login-powered-by">Powered by AstraX</span>
+          <div className="login-powered-by" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <AboutMeCopyright />
+            <span>Powered by AstraX</span>
+          </div>
         </div>
       </div>
 
@@ -512,6 +516,9 @@ export const Login: React.FC = () => {
               })}
             </div>
           </div>
+        </div>
+        <div className="login-mobile-copyright">
+          <AboutMeCopyright />
         </div>
       </div>
     </div>
