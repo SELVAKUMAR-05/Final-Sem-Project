@@ -31,6 +31,7 @@ const DigitalSignatureView = lazy(() => import('./components/DigitalSignatureVie
 const SearchView = lazy(() => import('./components/SearchView.tsx').then((module) => ({ default: module.SearchView })));
 const HackathonDemoGuide = lazy(() => import('./components/HackathonDemoGuide.tsx').then((module) => ({ default: module.HackathonDemoGuide })));
 const DocumentUploadModal = lazy(() => import('./components/DocumentUploadModal.tsx').then((module) => ({ default: module.DocumentUploadModal })));
+const AboutMeCopyright = lazy(() => import('./components/common/AboutMeCopyright.tsx').then((module) => ({ default: module.AboutMeCopyright })));
 
 const AppRoutes: React.FC = () => {
   const navigate = useNavigate();
@@ -64,6 +65,7 @@ const AppRoutes: React.FC = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/about-me" element={<AboutMeCopyright mode="page" />} />
 
         {/* Protected Dashboard & Operations Routes */}
         <Route

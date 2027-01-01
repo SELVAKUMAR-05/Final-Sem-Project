@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Github,
   Linkedin,
@@ -20,12 +21,16 @@ import {
   RefreshCw,
   BookOpen,
   Clock3,
+  ArrowLeft,
 } from 'lucide-react';
 import './AboutMeCopyright.css';
 
 const interests = [
   'Java',
   'Python',
+  'C',
+  'Git',
+  'GitHub',
   'Full Stack Development',
   'Artificial Intelligence',
   'Cloud Computing',
@@ -89,18 +94,24 @@ const strengths = [
   { name: 'Time Management', icon: Clock3 },
 ];
 
-export const AboutMeCopyright: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
+interface AboutMeCopyrightProps {
+  mode?: 'copyright' | 'page';
+}
+
+export const AboutMeCopyright: React.FC<AboutMeCopyrightProps> = ({ mode = 'copyright' }) => {
+  const navigate = useNavigate();
+  const [isOpen, setIsOpen] = useState(mode === 'page');
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (mode === 'page') return;
     if (!isOpen) return;
 
     closeRef.current?.focus();
     return () => triggerRef.current?.focus();
-  }, [isOpen]);
+  }, [isOpen, mode]);
 
   const handleDialogKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Escape') {
@@ -127,51 +138,63 @@ export const AboutMeCopyright: React.FC = () => {
 
   return (
     <>
-      <button
-        ref={triggerRef}
-        type="button"
-        className="about-me-copyright"
-        aria-haspopup="dialog"
-        aria-expanded={isOpen}
-        onClick={() => setIsOpen(true)}
-      >
-        &copy; {new Date().getFullYear()} SELVA KUMAR S
-      </button>
+      {mode === 'copyright' && (
+        <button
+          ref={triggerRef}
+          type="button"
+          className="about-me-copyright"
+          onClick={() => navigate('/about-me')}
+        >
+          &copy; 2027 SELVA KUMAR S
+        </button>
+      )}
 
-      {isOpen && (
+      {(isOpen || mode === 'page') && (
         <div
-          className="about-me-backdrop"
+          className={mode === 'page' ? 'about-me-backdrop about-me-page' : 'about-me-backdrop'}
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setIsOpen(false);
           }}
         >
           <div
             ref={dialogRef}
-            className="about-me-dialog"
-            role="dialog"
-            aria-modal="true"
+            className={mode === 'page' ? 'about-me-dialog about-me-page-dialog' : 'about-me-dialog'}
+            role={mode === 'page' ? 'main' : 'dialog'}
+            aria-modal={mode === 'page' ? undefined : true}
             aria-labelledby="about-me-name"
             aria-describedby="about-me-intro"
             onKeyDown={handleDialogKeyDown}
           >
             <header className="about-me-header">
+              {mode === 'page' && (
+                <button
+                  type="button"
+                  className="about-me-page-back"
+                  onClick={() => navigate(-1)}
+                  aria-label="Go back"
+                >
+                  <ArrowLeft size={18} />
+                  <span>Back</span>
+                </button>
+              )}
               <div className="about-me-identity">
-                <div className="about-me-avatar" aria-hidden="true">SK</div>
                 <div>
                   <p className="about-me-eyebrow">ABOUT ME</p>
                   <h2 id="about-me-name">SELVA KUMAR S</h2>
                   <p className="about-me-title">Aspiring Software Engineer</p>
                 </div>
               </div>
-              <button
-                ref={closeRef}
-                type="button"
-                className="about-me-close"
-                aria-label="Close About Me"
-                onClick={() => setIsOpen(false)}
-              >
-                <X size={20} />
-              </button>
+              {mode !== 'page' && (
+                <button
+                  ref={closeRef}
+                  type="button"
+                  className="about-me-close"
+                  aria-label="Close About Me"
+                  onClick={() => setIsOpen(false)}
+                >
+                  <X size={20} />
+                </button>
+              )}
             </header>
 
             <div className="about-me-content">
